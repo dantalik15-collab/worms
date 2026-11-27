@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#152b2c">
+    <title>Артиллерийская дуэль</title>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="match-header">
+        <h1>Артиллерийская дуэль</h1>
+        <button class="button button-quiet" id="restart" type="button">Заново</button>
+      </header>
+      <section class="match" aria-label="Матч">
+        <div class="stage">
+          <div id="arena"></div>
+          <div class="scoreboard">
+            <div class="fighter-score player-score">
+              <div class="fighter-label"><strong>Игрок</strong><span id="player-hp">100</span></div>
+              <progress id="player-health" max="100" value="100" aria-label="Здоровье игрока"></progress>
+            </div>
+            <div class="turn-status" id="turn-status" data-tone="player" role="status">Твой ход</div>
+            <div class="fighter-score bot-score">
+              <div class="fighter-label"><strong>Бот</strong><span id="bot-hp">100</span></div>
+              <progress id="bot-health" max="100" value="100" aria-label="Здоровье бота"></progress>
+            </div>
+          </div>
+          <div class="result" id="result" hidden>
+            <div class="result-card">
+              <h2 id="result-title"></h2>
+              <button class="button button-primary" id="replay" type="button">Сыграть ещё</button>
+            </div>
+          </div>
+        </div>
+        <div class="control-bar">
+          <div class="meters">
+            <div class="meter">
+              <label for="movement">Движение</label>
+              <progress id="movement" max="100" value="100"></progress>
+            </div>
+            <div class="meter">
+              <label for="charge">Сила выстрела</label>
+              <progress id="charge" max="100" value="0"></progress>
+            </div>
+          </div>
+          <button class="button button-quiet" id="skip" type="button">Пропустить ход</button>
+        </div>
+      </section>
+      <div class="controls" aria-label="Управление">
+        <span><kbd>A</kbd> <kbd>D</kbd> или <kbd>←</kbd> <kbd>→</kbd> ходьба</span>
+        <span><kbd>Пробел</kbd> прыжок</span>
+        <span>Мышь — прицел</span>
+        <span><kbd>ЛКМ</kbd> удерживай для заряда, отпусти для выстрела</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
